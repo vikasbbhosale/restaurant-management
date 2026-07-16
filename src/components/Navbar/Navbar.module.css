@@ -1,0 +1,500 @@
+/* ============================================================
+   NAVBAR — Royal Restaurant
+   Sticky glassmorphism bar + full-screen mobile overlay
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--navbar-h);
+  background: rgba(20, 20, 38, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(200, 147, 58, 0.12);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
+  /* Safe area for notched phones */
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.navbar.scrolled {
+  background: rgba(20, 20, 38, 0.98);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.35);
+  border-bottom-color: rgba(200, 147, 58, 0.18);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: var(--space-4);
+}
+
+/* ============================================================
+   LOGO
+   ============================================================ */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+  /* Larger tap target */
+  padding-block: 6px;
+}
+
+.logoIcon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: var(--shadow-glow);
+  flex-shrink: 0;
+  transition: transform var(--transition-spring);
+}
+
+.logo:hover .logoIcon {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logoName {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.logoTagline {
+  font-size: 9px;
+  color: var(--color-primary-light);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   DESKTOP NAV LINKS
+   ============================================================ */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.navLink {
+  position: relative;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 18px;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-base);
+  transform-origin: center;
+}
+
+.navLink:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.navLink:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.navLink.active {
+  color: var(--color-primary-light);
+}
+
+.navLink.active::after {
+  transform: translateX(-50%) scaleX(1);
+  background: var(--color-primary-light);
+}
+
+/* ============================================================
+   RIGHT ACTIONS
+   ============================================================ */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.ctaBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 2px 14px rgba(200, 147, 58, 0.38);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.ctaBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 22px rgba(200, 147, 58, 0.52);
+}
+
+.ctaBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(200, 147, 58, 0.3);
+}
+
+/* ============================================================
+   HAMBURGER BUTTON
+   ============================================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  flex-shrink: 0;
+  gap: 0;
+  padding: 0;
+  cursor: pointer;
+  /* Ensure minimum touch target */
+  position: relative;
+}
+
+.hamburger:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(200, 147, 58, 0.3);
+}
+
+.hamburger:active {
+  background: rgba(200, 147, 58, 0.15);
+}
+
+/* Three-line icon rendered via box model */
+.hamburgerBox {
+  position: relative;
+  width: 20px;
+  height: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburgerLine {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition:
+    transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity   200ms ease,
+    width     250ms ease;
+  transform-origin: center;
+}
+
+/* Open state — morphs into ✕ */
+.hamburger.open .hamburgerLine:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.hamburger.open .hamburgerLine:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.hamburger.open .hamburgerLine:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ============================================================
+   MOBILE FULL-SCREEN OVERLAY MENU
+   ============================================================ */
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  top: var(--navbar-h);
+  z-index: 998;
+  /* Dark backdrop with strong blur */
+  background: rgba(14, 14, 28, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) var(--space-6) calc(var(--space-6) + var(--safe-bottom));
+
+  /* Hidden state */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition:
+    opacity   280ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobileMenu.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Decorative top accent line */
+.mobileMenu::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  border-radius: var(--radius-full);
+  margin: 0 auto var(--space-6);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* ---------- Nav links ---------- */
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 14px var(--space-4);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  letter-spacing: 0.01em;
+  transition:
+    background var(--transition-fast),
+    color      var(--transition-fast),
+    transform  var(--transition-fast);
+  /* Staggered entrance animation */
+  opacity: 0;
+  transform: translateX(-14px);
+}
+
+.mobileMenu.open .mobileNavLink {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delays — each link pops in sequentially */
+.mobileMenu.open .mobileNavLink:nth-child(1) { transition-delay: 40ms;  }
+.mobileMenu.open .mobileNavLink:nth-child(2) { transition-delay: 80ms;  }
+.mobileMenu.open .mobileNavLink:nth-child(3) { transition-delay: 120ms; }
+.mobileMenu.open .mobileNavLink:nth-child(4) { transition-delay: 160ms; }
+.mobileMenu.open .mobileNavLink:nth-child(5) { transition-delay: 200ms; }
+.mobileMenu.open .mobileNavLink:nth-child(6) { transition-delay: 240ms; }
+
+.mobileNavLink:hover,
+.mobileNavLink:focus-visible {
+  background: rgba(200, 147, 58, 0.10);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.mobileNavLink.active {
+  background: rgba(200, 147, 58, 0.14);
+  color: var(--color-primary-light);
+}
+
+.mobileNavLink.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 24px;
+  background: var(--color-primary);
+  border-radius: 0 2px 2px 0;
+}
+
+/* Make active indicator work — needs relative positioning */
+.mobileNavLink {
+  position: relative;
+}
+
+.mobileNavIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.mobileNavLink.active .mobileNavIcon {
+  background: rgba(200, 147, 58, 0.18);
+}
+
+.mobileNavLabel {
+  flex: 1;
+}
+
+.mobileNavArrow {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.mobileNavLink:hover .mobileNavArrow,
+.mobileNavLink.active .mobileNavArrow {
+  transform: translateX(3px);
+  color: var(--color-primary-light);
+}
+
+/* ---------- Divider ---------- */
+.mobileDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  margin-block: var(--space-5);
+  flex-shrink: 0;
+}
+
+/* ---------- CTA area ---------- */
+.mobileCtas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  /* Staggered entrance */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 250ms ease 280ms, transform 250ms ease 280ms;
+}
+
+.mobileMenu.open .mobileCtas {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobilePrimaryBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 15px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-gold);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  letter-spacing: 0.02em;
+}
+
+.mobilePrimaryBtn:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 12px rgba(200, 147, 58, 0.3);
+}
+
+.mobileSecondaryBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+
+.mobileSecondaryBtn:active {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Contact info ---------- */
+.mobileContact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   RESPONSIVE SHOW/HIDE
+   ============================================================ */
+@media (max-width: 900px) {
+  .nav,
+  .ctaBtn {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* On very small screens, shrink logo text */
+@media (max-width: 360px) {
+  .logoName {
+    font-size: 15px;
+  }
+  .logoTagline {
+    display: none;
+  }
+  .logoIcon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+}

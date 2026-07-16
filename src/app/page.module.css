@@ -1,142 +1,326 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+/* ============================================================
+   HOME PAGE — Royal Restaurant
+   Hero styles live in src/components/Hero/Hero.module.css
+   This file covers every other section on the home page.
+   ============================================================ */
 
-  --text-primary: #000;
-  --text-secondary: #666;
+/* ============================================================
+   SHARED SECTION HEADER
+   ============================================================ */
+.sectionHeader {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto clamp(32px, 5vw, 56px);
+  padding-inline: var(--space-4);
+}
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+.sectionEyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
 
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--color-dark);
+  line-height: 1.18;
+  margin-bottom: var(--space-4);
+}
+
+.sectionDesc {
+  font-size: clamp(14px, 1.5vw, 16px);
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+/* ============================================================
+   FEATURES / WHY US
+   ============================================================ */
+.features {
+  background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-dark-3) 100%);
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.featureCard {
+  text-align: center;
+  padding: clamp(24px, 4vw, 36px) clamp(16px, 2.5vw, 24px);
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--transition-fast),
+    background   var(--transition-fast),
+    transform    var(--transition-base);
+  /* row layout on mobile — needs flex */
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
 }
 
-.main {
+.featureCard:hover {
+  border-color: rgba(200,147,58,.28);
+  background: rgba(200,147,58,.05);
+  transform: translateY(-3px);
+}
+
+.featureIcon {
+  font-size: clamp(32px, 5vw, 44px);
+  margin-bottom: clamp(12px, 2vw, 18px);
+  display: block;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Wrapper used when card is horizontal (mobile) */
+.featureContent {
+  display: contents; /* transparent wrapper on desktop */
+}
+
+.featureTitle {
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: var(--space-3);
+}
+
+.featureDesc {
+  font-size: clamp(12px, 1.2vw, 14px);
+  color: rgba(255,255,255,.48);
+  line-height: 1.72;
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials {
+  background: var(--color-bg-soft);
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 26px);
+}
+
+.testimonialCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
   display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
 }
 
-.intro {
+.testimonialCard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.testimonialStars {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
+  gap: 3px;
+  margin-bottom: var(--space-4);
   font-size: 14px;
 }
 
-.ctas a {
+.testimonialText {
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: var(--color-text-muted);
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: var(--space-5);
+  flex: 1;
+}
+
+.testimonialAuthor {
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  gap: var(--space-3);
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.testimonialAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.testimonialName {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-dark);
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.testimonialRole {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   CTA BANNER
+   ============================================================ */
+.ctaBanner {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary)      55%,
+    var(--color-primary-light) 100%
+  );
+  text-align: center;
+  padding-block: clamp(48px, 8vw, 96px);
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaBanner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.ctaBannerContent {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--space-4);
+}
+
+.ctaBannerTitle {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4.5vw, 48px);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: var(--space-4);
+  line-height: 1.15;
+}
+
+.ctaBannerDesc {
+  font-size: clamp(15px, 1.8vw, 18px);
+  color: rgba(255,255,255,.83);
+  max-width: 500px;
+  margin: 0 auto clamp(28px, 4vw, 40px);
+  line-height: 1.7;
+}
+
+.ctaBannerBtns {
+  display: flex;
+  gap: clamp(10px, 2vw, 16px);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ctaBannerBtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 14px clamp(22px, 3vw, 36px);
+  background: #ffffff;
+  color: var(--color-primary-dark);
+  font-size: clamp(14px, 1.5vw, 15px);
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 4px 24px rgba(0,0,0,.18);
+  min-height: 48px;
+}
+
+.ctaBannerBtnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,.26);
+}
+
+.ctaBannerBtnOutline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 14px clamp(22px, 3vw, 36px);
+  border: 2px solid rgba(255,255,255,.55);
+  color: #ffffff;
+  font-size: clamp(14px, 1.5vw, 15px);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  min-height: 48px;
+}
+
+.ctaBannerBtnOutline:hover {
+  border-color: #ffffff;
+  background: rgba(255,255,255,.12);
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* ── 1024px ── */
+@media (max-width: 1024px) {
+  .featuredGrid     { grid-template-columns: repeat(2, 1fr); }
+  .featuresGrid     { grid-template-columns: repeat(2, 1fr); }
+  .testimonialsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── 768px ── */
+@media (max-width: 768px) {
+  .featuredGrid     { grid-template-columns: repeat(2, 1fr); }
+  .featuresGrid     { grid-template-columns: repeat(2, 1fr); }
+  .testimonialsGrid { grid-template-columns: 1fr; }
+
+  .ctaBannerBtns {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .ctaBannerBtnPrimary,
+  .ctaBannerBtnOutline {
+    width: 100%;
+    justify-content: center;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+/* ── 540px ── */
+@media (max-width: 540px) {
+  .featuredGrid { grid-template-columns: 1fr; }
+  .featuresGrid { grid-template-columns: 1fr; }
+
+  /* Horizontal card layout on single-column grid */
+  .featureCard {
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+    gap: var(--space-4);
   }
 
-  .intro {
-    gap: 16px;
-  }
+  .featureIcon  { margin-bottom: 0; }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+  .featureContent {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+/* ── 380px ── */
+@media (max-width: 380px) {
+  /* nothing extra needed now categories are in their own component */
 }

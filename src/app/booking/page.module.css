@@ -1,0 +1,471 @@
+/* ============================================================
+   TABLE BOOKING PAGE — Royal Restaurant
+   ============================================================ */
+
+.pageHeader {
+  background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-dark-3) 100%);
+  padding-block: clamp(48px, 8vw, 80px) clamp(28px, 4vw, 48px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pageHeader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,147,58,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,147,58,.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+.pageHeaderContent { position: relative; z-index: 1; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+  background: rgba(200,147,58,.12);
+  border: 1px solid rgba(200,147,58,.24);
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.5vw, 44px);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: var(--space-3);
+  line-height: 1.1;
+}
+
+.pageDesc {
+  font-size: clamp(14px, 1.6vw, 17px);
+  color: rgba(255,255,255,.58);
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+/* ============================================================
+   BOOKING SECTION
+   ============================================================ */
+.bookingSection {
+  padding-block: clamp(32px, 5vw, 72px);
+  background: var(--color-bg-soft);
+}
+
+/* Desktop: info + form side by side */
+.bookingGrid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+
+/* ============================================================
+   INFO COLUMN
+   ============================================================ */
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.infoCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.infoCardTitle {
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.infoItems {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 18px);
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.infoItemIcon {
+  width: 42px;
+  height: 42px;
+  background: var(--color-primary-bg);
+  border: 1px solid rgba(200,147,58,.18);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.infoItemText {}
+
+.infoItemLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-text-light);
+  margin-bottom: 2px;
+}
+
+.infoItemValue {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-dark);
+  line-height: 1.5;
+}
+
+/* Table availability grid */
+.tablesCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.tablesCardTitle {
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--space-5);
+}
+
+.tablesGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.tableCell {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  transition: transform var(--transition-fast);
+}
+
+.tableCell:hover { transform: scale(1.06); }
+
+.tableCell.available {
+  background: rgba(16,185,129,.08);
+  border: 1.5px solid rgba(16,185,129,.28);
+  color: #059669;
+}
+
+.tableCell.occupied {
+  background: rgba(239,68,68,.07);
+  border: 1.5px solid rgba(239,68,68,.24);
+  color: #dc2626;
+}
+
+.tableCell.reserved {
+  background: rgba(245,158,11,.07);
+  border: 1.5px solid rgba(245,158,11,.28);
+  color: #d97706;
+}
+
+.tableCellIcon {
+  font-size: clamp(14px, 2.5vw, 20px);
+  display: block;
+  line-height: 1;
+}
+
+.tableLegend {
+  display: flex;
+  gap: clamp(12px, 3vw, 24px);
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legendDot.available { background: #10b981; }
+.legendDot.occupied  { background: #ef4444; }
+.legendDot.reserved  { background: #f59e0b; }
+
+/* ============================================================
+   BOOKING FORM PANEL
+   ============================================================ */
+.formPanel {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--navbar-h) + var(--space-5));
+}
+
+.formHeader {
+  background: linear-gradient(135deg, var(--color-dark), var(--color-dark-3));
+  padding: clamp(20px, 2.5vw, 28px) clamp(20px, 3vw, 32px);
+  border-bottom: 1px solid rgba(200,147,58,.18);
+}
+
+.formHeaderTitle {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.formHeaderSubtitle {
+  font-size: 13px;
+  color: rgba(255,255,255,.5);
+}
+
+.form {
+  padding: clamp(20px, 3vw, 28px);
+}
+
+/* Two-column rows — collapse on small screens */
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.formGroup {
+  margin-bottom: var(--space-4);
+}
+
+.formLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.formLabelRequired::after {
+  content: ' *';
+  color: var(--color-danger);
+}
+
+.formInput,
+.formSelect,
+.formTextarea {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--color-bg-soft);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  min-height: 46px;
+  /* Prevent iOS zoom — keep font ≥ 16px */
+  font-size: max(14px, 16px);
+}
+
+.formInput::placeholder,
+.formTextarea::placeholder { color: var(--color-text-light); }
+
+.formInput:focus,
+.formSelect:focus,
+.formTextarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(200,147,58,.1);
+  background: var(--color-bg);
+}
+
+.formSelect {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.formTextarea {
+  resize: vertical;
+  min-height: 88px;
+  font-size: max(14px, 16px);
+}
+
+.submitBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 4px 20px rgba(200,147,58,.35);
+  margin-top: var(--space-2);
+  min-height: 52px;
+  letter-spacing: 0.02em;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(200,147,58,.5);
+}
+
+.submitBtn:active { transform: translateY(0); }
+
+/* ============================================================
+   SUCCESS STATE
+   ============================================================ */
+.successState {
+  text-align: center;
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 3vw, 32px);
+}
+
+.successIcon {
+  font-size: 56px;
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.successTitle {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.5vw, 24px);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--space-3);
+}
+
+.successDesc {
+  font-size: clamp(13px, 1.4vw, 14px);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: var(--space-5);
+}
+
+.successDetails {
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: left;
+  margin-bottom: var(--space-6);
+}
+
+.successDetailRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.successDetailRow:last-child { border-bottom: none; }
+
+.successDetailLabel {
+  font-weight: 600;
+  color: var(--color-text);
+  min-width: 70px;
+  flex-shrink: 0;
+}
+
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 11px clamp(18px, 3vw, 26px);
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  background: none;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  min-height: 46px;
+}
+
+.resetBtn:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 960px) {
+  .bookingGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formPanel {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  /* Compact table grid on small screens */
+  .tablesGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-2);
+  }
+
+  .tableCellIcon {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .tablesGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

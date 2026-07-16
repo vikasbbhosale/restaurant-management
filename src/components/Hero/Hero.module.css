@@ -1,0 +1,639 @@
+/* ============================================================
+   HERO COMPONENT — Royal Restaurant
+   Exactly 100vh · New premium palette · QR booking card
+   ============================================================ */
+
+/* ── New premium colour tokens (scoped to this component) ──
+   Deep slate-navy background, amber-gold accent, teal highlight.
+   These override the legacy gold-on-dark scheme with a more
+   contemporary midnight-indigo + warm-amber palette.
+---------------------------------------------------------------- */
+.hero {
+  --h-bg:          #080d1a;          /* very deep navy/slate              */
+  --h-bg-mid:      #0e1528;          /* mid-tone layer                    */
+  --h-accent:      #f59e0b;          /* amber-gold primary                */
+  --h-accent-dim:  #d97706;          /* amber darker                      */
+  --h-accent-pale: #fcd34d;          /* amber light                       */
+  --h-teal:        #14b8a6;          /* teal complement                   */
+  --h-teal-dim:    #0d9488;
+  --h-text:        #f1f5f9;          /* near-white                        */
+  --h-text-muted:  rgba(241,245,249,.55);
+  --h-border:      rgba(245,158,11,.15);
+  --h-card-bg:     rgba(15,23,42,.88);
+  --h-glow-amber:  rgba(245,158,11,.22);
+  --h-glow-teal:   rgba(20,184,166,.18);
+
+  /* Layout */
+  position: relative;
+  /* Exactly viewport height — subtract navbar so content is fully visible */
+  height: calc(100vh - var(--navbar-h));
+  min-height: 560px;        /* never collapse below this on tiny screens  */
+  max-height: 900px;        /* cap on very tall monitors                  */
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--h-bg);
+}
+
+/* ============================================================
+   DECORATIVE BACKGROUND
+   ============================================================ */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Large amber glow top-right */
+.bgGradientBlob1 {
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: clamp(320px, 50vw, 700px);
+  height: clamp(320px, 50vw, 700px);
+  background: radial-gradient(ellipse at center,
+    rgba(245,158,11,.13) 0%,
+    rgba(245,158,11,.05) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+}
+
+/* Teal glow bottom-left */
+.bgGradientBlob2 {
+  position: absolute;
+  bottom: -10%;
+  left: -8%;
+  width: clamp(240px, 36vw, 500px);
+  height: clamp(240px, 36vw, 500px);
+  background: radial-gradient(ellipse at center,
+    rgba(20,184,166,.12) 0%,
+    rgba(20,184,166,.04) 45%,
+    transparent 70%
+  );
+  border-radius: 50%;
+}
+
+/* Subtle mid amber glow behind QR card */
+.bgGradientBlob3 {
+  position: absolute;
+  top: 30%;
+  right: 20%;
+  width: clamp(200px, 28vw, 420px);
+  height: clamp(200px, 28vw, 420px);
+  background: radial-gradient(ellipse at center,
+    rgba(245,158,11,.08) 0%,
+    transparent 65%
+  );
+  border-radius: 50%;
+}
+
+/* Fine grid lines */
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(245,158,11,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,158,11,.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* Grain texture overlay — adds premium feel */
+.bgNoise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ============================================================
+   INNER GRID
+   ============================================================ */
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 72px);
+  align-items: center;
+  width: 100%;
+  /* Remove extra top padding — section height is already exact */
+  padding-block: 0;
+}
+
+/* ============================================================
+   LEFT — CONTENT
+   ============================================================ */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Pill badge ── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245,158,11,.10);
+  border: 1px solid rgba(245,158,11,.24);
+  color: var(--h-accent-pale);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  border-radius: 9999px;
+  margin-bottom: clamp(12px, 2vw, 18px);
+  width: fit-content;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  background: var(--h-teal);
+  border-radius: 50%;
+  animation: eyebrowPulse 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes eyebrowPulse {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%       { transform: scale(1.5); opacity: .5; }
+}
+
+/* ── Headline ── */
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 52px);    /* smaller than the old 68px */
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--h-text);
+  margin-bottom: clamp(12px, 1.8vw, 18px);
+  letter-spacing: -0.02em;
+}
+
+.titleAccent {
+  /* Amber → teal gradient text */
+  background: linear-gradient(110deg, var(--h-accent-pale) 0%, var(--h-accent) 40%, var(--h-teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Description ── */
+.desc {
+  font-size: clamp(13px, 1.4vw, 15px);   /* reduced from 18px */
+  color: var(--h-text-muted);
+  line-height: 1.72;
+  max-width: 400px;
+  margin-bottom: clamp(20px, 3vw, 30px);
+}
+
+/* ── CTA buttons ── */
+.ctas {
+  display: flex;
+  gap: clamp(10px, 1.5vw, 14px);
+  flex-wrap: wrap;
+  margin-bottom: clamp(24px, 3.5vw, 36px);
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px clamp(18px, 2.5vw, 28px);
+  background: linear-gradient(135deg, var(--h-accent), var(--h-accent-dim));
+  color: #ffffff;
+  font-size: clamp(13px, 1.3vw, 14px);
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 4px 20px rgba(245,158,11,.35);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  white-space: nowrap;
+  min-height: 44px;
+  letter-spacing: 0.01em;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(245,158,11,.52);
+}
+
+.btnPrimary:active { transform: translateY(0); }
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px clamp(18px, 2.5vw, 28px);
+  border: 1.5px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.78);
+  font-size: clamp(13px, 1.3vw, 14px);
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+  white-space: nowrap;
+  min-height: 44px;
+}
+
+.btnGhost:hover {
+  border-color: var(--h-accent-pale);
+  color: var(--h-accent-pale);
+  background: rgba(245,158,11,.06);
+}
+
+/* ── Stats ── */
+.statsRow {
+  display: flex;
+  gap: clamp(16px, 3vw, 32px);
+  flex-wrap: wrap;
+  padding-top: clamp(16px, 2.5vw, 24px);
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statNum {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 24px);   /* reduced from 30px */
+  font-weight: 700;
+  color: var(--h-accent-pale);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 10px;
+  color: rgba(255,255,255,.4);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   RIGHT — QR CARD
+   ============================================================ */
+.visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Ambient ring behind card */
+.ring {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 45%,
+    rgba(245,158,11,.10) 0%,
+    rgba(20,184,166,.06) 55%,
+    transparent 75%
+  );
+  animation: ringBreath 5s ease-in-out infinite;
+}
+
+@keyframes ringBreath {
+  0%, 100% { transform: scale(1);    opacity: 1;   }
+  50%       { transform: scale(1.04); opacity: .75; }
+}
+
+/* Main QR card */
+.qrCard {
+  background: var(--h-card-bg);
+  border: 1px solid var(--h-border);
+  border-radius: 24px;
+  padding: clamp(20px, 3vw, 28px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 0 0 1px rgba(245,158,11,.08),
+    0 24px 60px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.06);
+  width: min(320px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 18px);
+  position: relative;
+  z-index: 1;
+}
+
+/* Card top row */
+.qrCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qrCardIcon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--h-accent), var(--h-accent-dim));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(245,158,11,.3);
+}
+
+.qrCardTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--h-text);
+  line-height: 1.2;
+}
+
+.qrCardSub {
+  font-size: 11px;
+  color: var(--h-text-muted);
+  margin-top: 1px;
+}
+
+/* QR container */
+.qrWrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  /* Amber border frame */
+  border: 3px solid rgba(245,158,11,.22);
+  background: #ffffff;
+}
+
+.qrSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Animated scan line */
+.qrScanLine {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--h-teal) 30%,
+    var(--h-accent-pale) 50%,
+    var(--h-teal) 70%,
+    transparent 100%
+  );
+  animation: scanDown 3s ease-in-out infinite;
+  opacity: 0.85;
+}
+
+@keyframes scanDown {
+  0%   { top: 0%;   opacity: 0;    }
+  10%  { opacity: 1;               }
+  90%  { opacity: 1;               }
+  100% { top: 100%; opacity: 0;    }
+}
+
+/* Corner markers on QR frame */
+.qrWrapper::before,
+.qrWrapper::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--h-accent);
+  border-style: solid;
+  z-index: 2;
+}
+
+.qrWrapper::before {
+  top: 6px;
+  left: 6px;
+  border-width: 2.5px 0 0 2.5px;
+  border-radius: 2px 0 0 0;
+}
+
+.qrWrapper::after {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 2.5px 2.5px 0;
+  border-radius: 0 0 2px 0;
+}
+
+/* Hint text */
+.qrHint {
+  font-size: 11px;
+  color: var(--h-text-muted);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* Inline booking link */
+.qrBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px;
+  background: rgba(245,158,11,.09);
+  border: 1px solid rgba(245,158,11,.22);
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--h-accent-pale);
+  letter-spacing: 0.03em;
+  transition: background 150ms ease, border-color 150ms ease;
+  min-height: 38px;
+}
+
+.qrBtn:hover {
+  background: rgba(245,158,11,.16);
+  border-color: rgba(245,158,11,.4);
+}
+
+/* ── Floating info badges ── */
+.floatBadge {
+  position: absolute;
+  background: rgba(8,13,26,.92);
+  border: 1px solid rgba(245,158,11,.2);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+  z-index: 2;
+}
+
+.floatBadge1 {
+  top: 8%;
+  right: -4%;
+  animation: floatUp 5s ease-in-out infinite;
+}
+
+.floatBadge2 {
+  bottom: 10%;
+  left: -6%;
+  animation: floatUp 5s ease-in-out 1.5s infinite;
+}
+
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-7px); }
+}
+
+.floatBadgeIcon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.floatBadgeVal {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--h-text);
+  line-height: 1.2;
+}
+
+.floatBadgeKey {
+  font-size: 10px;
+  color: var(--h-text-muted);
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   SCROLL HINT (bottom-centre chevron)
+   ============================================================ */
+.scrollHint {
+  position: absolute;
+  bottom: clamp(14px, 3vh, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 2;
+}
+
+.scrollDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(245,158,11,.6);
+  animation: scrollBounce 1.8s ease-in-out infinite;
+  box-shadow: 0 8px 0 rgba(245,158,11,.3), 0 16px 0 rgba(245,158,11,.12);
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0);  opacity: .7; }
+  50%       { transform: translateY(6px); opacity: 1; }
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* Large tablet — single column, QR card centred above */
+@media (max-width: 1024px) {
+  .hero {
+    height: auto;
+    min-height: calc(100vh - var(--navbar-h));
+    max-height: none;
+    padding-block: clamp(40px, 7vw, 72px);
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: clamp(28px, 5vw, 44px);
+  }
+
+  .content { align-items: center; }
+
+  .eyebrow    { margin-inline: auto; }
+  .desc       { margin-inline: auto; }
+  .ctas       { justify-content: center; }
+  .statsRow   { justify-content: center; }
+
+  .visual { order: -1; }   /* QR above text on tablet */
+
+  .qrCard { width: min(280px, 75vw); }
+
+  .floatBadge1 { top: -5%;  right: 0%;  }
+  .floatBadge2 { bottom: -5%; left: 0%; }
+}
+
+/* Tablet — slightly compact QR card */
+@media (max-width: 768px) {
+  .qrCard {
+    width: min(260px, 70vw);
+    padding: var(--space-5);
+    gap: var(--space-4);
+  }
+
+  .floatBadge {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+}
+
+/* Mobile — full-width layout, stack everything */
+@media (max-width: 540px) {
+  .hero {
+    padding-block: clamp(28px, 7vw, 48px);
+  }
+
+  .title {
+    font-size: clamp(24px, 8vw, 34px);
+  }
+
+  .qrCard {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .ctas {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .btnPrimary,
+  .btnGhost {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  .statsRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3) var(--space-6);
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .stat { align-items: center; }
+
+  /* Hide floating badges on small phones — they clip */
+  .floatBadge { display: none; }
+
+  .scrollHint { display: none; }
+}
+
+/* Very small — 360px */
+@media (max-width: 380px) {
+  .title { font-size: 22px; }
+
+  .statsRow {
+    max-width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .qrCard { padding: var(--space-4); }
+}
